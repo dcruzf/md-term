@@ -46,6 +46,10 @@ $ theme paper
 Try it now: type `theme ice`, or click `[theme]` in the command bar. To go
 back to the theme of this site, `theme phosphor`.
 
+Images in pages, Obsidian embeds and the avatar use the current theme's
+background and accent colors as their shadows and highlights. They change
+with the theme and retain their transparency.
+
 ## Your own colors
 
 The `[colors]` table redefines colors of the chosen theme. List only what
