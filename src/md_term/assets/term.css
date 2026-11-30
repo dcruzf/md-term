@@ -214,6 +214,24 @@ body::after {
     radial-gradient(ellipse at center, transparent 55%, var(--vignette) 100%);
 }
 
+/* Keep the original order of shadows and highlights on light screens. */
+#md-term-image .image-shadows {
+  flood-color: var(--bg);
+  flood-color: light-dark(var(--fg-bright), var(--bg));
+}
+
+#md-term-image .image-highlights {
+  flood-color: var(--fg-bright);
+  flood-color: light-dark(var(--bg), var(--fg-bright));
+}
+
+@media (forced-colors: none) {
+  .avatar img,
+  .prose img {
+    filter: url(#md-term-image);
+  }
+}
+
 ::selection {
   background: var(--fg-bright);
   color: var(--bg);

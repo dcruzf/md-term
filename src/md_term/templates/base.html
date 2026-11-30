@@ -33,6 +33,19 @@ try {
 {% endif %}
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+  <defs>
+    <filter id="md-term-image" color-interpolation-filters="sRGB">
+      {# Use luminance to mix the theme colors, then restore the image's alpha. #}
+      <feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="luminance"/>
+      <feFlood class="image-shadows" result="shadows"/>
+      <feFlood class="image-highlights" result="highlights"/>
+      <feComposite in="highlights" in2="luminance" operator="in" result="lit"/>
+      <feComposite in="lit" in2="shadows" operator="over" result="tinted"/>
+      <feComposite in="tinted" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
 {% macro picture(size) %}
 {% if avatar.link %}
 <a class="avatar" href="{{ avatar.link }}" rel="me" title="{{ avatar.label }}"><img src="{{ avatar.src }}" alt="{{ avatar.label }}" width="{{ size }}" height="{{ size }}" decoding="async"></a>
